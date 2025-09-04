@@ -53,11 +53,9 @@ async def get_posts(post_id: int, db: db_dependency):
 
 @app.delete("/post/{post_id}", status_code=status.HTTP_200_OK)
 async def delete_posts(post_id: int, db: db_dependency):
-    #post = db.query(models.Post).delete(models.Post == post_id)
     db_post = db.query(models.Post).filter(models.Post.id == post_id).first()
     if db_post is None:
         raise HTTPException(status_code=404, detail="post not found")
-    #db.query(models.Post).delete(db_post)
     db.delete(db_post)
     db.commit()
     return {"post": db_post, "status": "Deleted Post"}
